@@ -1,0 +1,414 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and workspace preferences stored strictly for the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Owner email address (PII, owner-only read).",
+          "maxLength": 254
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Selected UI color theme."
+        },
+        "seededSamples": {
+          "type": "boolean",
+          "description": "Flag tracking whether demo briefs were loaded for this user."
+        },
+        "auditCheckedIds": {
+          "type": "array",
+          "description": "Bounded list of manually verified audit checkpoint IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "theme", "seededSamples", "auditCheckedIds", "createdAt", "updatedAt"]
+    },
+    "BriefDocument": {
+      "title": "BriefDocument",
+      "description": "Private structured project brief belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shareId": {
+          "type": "string",
+          "description": "Optional public share snapshot token (empty string when private).",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Project brief title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Client or organization name.",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Category such as Web App, Mobile MVP, or Store Redesign.",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "needs_review", "ready", "shared", "approved"],
+          "description": "Current workflow status."
+        },
+        "readinessScore": {
+          "type": "number",
+          "description": "Dynamic completeness score from 0 to 100."
+        },
+        "strictness": {
+          "type": "string",
+          "enum": ["balanced", "strict"],
+          "description": "Extraction guardrail strictness mode."
+        },
+        "rawInput": {
+          "type": "string",
+          "description": "Sanitized original client intake note.",
+          "maxLength": 25000
+        },
+        "executiveSummary": {
+          "type": "string",
+          "description": "Executive summary of the brief.",
+          "maxLength": 3000
+        },
+        "goals": {
+          "type": "array",
+          "description": "Bounded list of project goal strings (max 20)."
+        },
+        "targetAudience": {
+          "type": "string",
+          "description": "Primary target audience description.",
+          "maxLength": 1000
+        },
+        "budgetRange": {
+          "type": "string",
+          "description": "Detected or confirmed budget range.",
+          "maxLength": 120
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Detected or confirmed target launch window.",
+          "maxLength": 120
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Bounded list of deliverable objects (max 30)."
+        },
+        "outOfScope": {
+          "type": "array",
+          "description": "Bounded list of explicitly excluded items (max 25)."
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Bounded list of milestone phase objects (max 20)."
+        },
+        "risks": {
+          "type": "array",
+          "description": "Bounded list of risk radar objects (max 25)."
+        },
+        "gapQuestions": {
+          "type": "array",
+          "description": "Bounded list of client clarification questions (max 30)."
+        },
+        "hasApproval": {
+          "type": "boolean",
+          "description": "True once a client has formally approved this brief."
+        },
+        "approvalName": {
+          "type": "string",
+          "description": "Approver name when approved.",
+          "maxLength": 120
+        },
+        "approvalNote": {
+          "type": "string",
+          "description": "Optional approver note.",
+          "maxLength": 1000
+        },
+        "approvalAt": {
+          "type": "string",
+          "description": "ISO timestamp string recording approval time.",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id", "ownerId", "shareId", "title", "clientName", "projectType",
+        "status", "readinessScore", "strictness", "rawInput", "executiveSummary",
+        "goals", "targetAudience", "budgetRange", "deadline", "deliverables",
+        "outOfScope", "milestones", "risks", "gapQuestions", "hasApproval",
+        "approvalName", "approvalNote", "approvalAt", "createdAt", "updatedAt"
+      ]
+    },
+    "BriefVersion": {
+      "title": "BriefVersion",
+      "description": "Point-in-time snapshot of a brief for version history and undo restore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "briefId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "readinessScore": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "needs_review", "ready", "shared", "approved"]
+        },
+        "executiveSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "goals": { "type": "array" },
+        "targetAudience": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "budgetRange": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deliverables": { "type": "array" },
+        "outOfScope": { "type": "array" },
+        "milestones": { "type": "array" },
+        "risks": { "type": "array" },
+        "gapQuestions": { "type": "array" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id", "briefId", "ownerId", "label", "readinessScore", "title",
+        "clientName", "projectType", "status", "executiveSummary", "goals",
+        "targetAudience", "budgetRange", "deadline", "deliverables",
+        "outOfScope", "milestones", "risks", "gapQuestions", "createdAt"
+      ]
+    },
+    "SharedBrief": {
+      "title": "SharedBrief",
+      "description": "Sanitized client-facing brief snapshot stripped of internal risk scores, raw notes, and owner PII.",
+      "type": "object",
+      "properties": {
+        "shareId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "briefId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["shared", "approved"]
+        },
+        "executiveSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "goals": { "type": "array" },
+        "targetAudience": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "budgetRange": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deliverables": { "type": "array" },
+        "outOfScope": { "type": "array" },
+        "milestones": { "type": "array" },
+        "openQuestions": { "type": "array" },
+        "hasApproval": { "type": "boolean" },
+        "approvalName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "approvalNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "approvalAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "shareId", "briefId", "ownerId", "title", "clientName", "projectType",
+        "status", "executiveSummary", "goals", "targetAudience", "budgetRange",
+        "deadline", "deliverables", "outOfScope", "milestones", "openQuestions",
+        "hasApproval", "approvalName", "approvalNote", "approvalAt", "createdAt", "updatedAt"
+      ]
+    },
+    "ClientResponse": {
+      "title": "ClientResponse",
+      "description": "External client approval or revision feedback submitted against a published SharedBrief.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shareId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["approve", "request_revision"]
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "shareId", "type", "authorName", "note", "applied", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner profile and workspace preferences (contains email PII)."
+    },
+    "/briefs/{briefId}": {
+      "schema": { "$ref": "#/entities/BriefDocument" },
+      "description": "Private project briefs owned by authenticated users."
+    },
+    "/briefs/{briefId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/BriefVersion" },
+      "description": "Point-in-time brief version snapshots owned by parent brief owner."
+    },
+    "/sharedBriefs/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedBrief" },
+      "description": "Sanitized client-facing share snapshots readable by direct shareId link only."
+    },
+    "/sharedBriefs/{shareId}/responses/{responseId}": {
+      "schema": { "$ref": "#/entities/ClientResponse" },
+      "description": "Client approvals and revision requests submitted via a valid shareId."
+    }
+  }
+}

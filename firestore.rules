@@ -1,0 +1,430 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Global Primitives & Validation Helpers
+    // ---------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalId(id) {
+      return id is string && id.size() <= 128 && (id.size() == 0 || id.matches('^[a-zA-Z0-9_\\-]+$'));
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isBoundedMapList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isValidStatus(status) {
+      return status in ['draft', 'needs_review', 'ready', 'shared', 'approved'];
+    }
+
+    function isValidScore(score) {
+      return score is number && score >= 0 && score <= 100;
+    }
+
+    // ---------------------------------------------------------
+    // Entity Validation Blueprints
+    // ---------------------------------------------------------
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'theme',
+          'seededSamples', 'auditCheckedIds', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'theme',
+          'seededSamples', 'auditCheckedIds', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.displayName, 0, 120)
+        && isBoundedString(data.email, 0, 254)
+        && data.theme in ['light', 'dark']
+        && data.seededSamples is bool
+        && isBoundedStringList(data.auditCheckedIds, 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBriefDocument(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'shareId', 'title', 'clientName', 'projectType',
+          'status', 'readinessScore', 'strictness', 'rawInput', 'executiveSummary',
+          'goals', 'targetAudience', 'budgetRange', 'deadline', 'deliverables',
+          'outOfScope', 'milestones', 'risks', 'gapQuestions', 'hasApproval',
+          'approvalName', 'approvalNote', 'approvalAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'shareId', 'title', 'clientName', 'projectType',
+          'status', 'readinessScore', 'strictness', 'rawInput', 'executiveSummary',
+          'goals', 'targetAudience', 'budgetRange', 'deadline', 'deliverables',
+          'outOfScope', 'milestones', 'risks', 'gapQuestions', 'hasApproval',
+          'approvalName', 'approvalNote', 'approvalAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidOptionalId(data.shareId)
+        && isBoundedString(data.title, 1, 160)
+        && isBoundedString(data.clientName, 0, 120)
+        && isBoundedString(data.projectType, 0, 80)
+        && isValidStatus(data.status)
+        && isValidScore(data.readinessScore)
+        && data.strictness in ['balanced', 'strict']
+        && isBoundedString(data.rawInput, 0, 25000)
+        && isBoundedString(data.executiveSummary, 0, 3000)
+        && isBoundedStringList(data.goals, 20)
+        && isBoundedString(data.targetAudience, 0, 1000)
+        && isBoundedString(data.budgetRange, 0, 120)
+        && isBoundedString(data.deadline, 0, 120)
+        && isBoundedMapList(data.deliverables, 30)
+        && isBoundedStringList(data.outOfScope, 25)
+        && isBoundedMapList(data.milestones, 20)
+        && isBoundedMapList(data.risks, 25)
+        && isBoundedMapList(data.gapQuestions, 30)
+        && data.hasApproval is bool
+        && isBoundedString(data.approvalName, 0, 120)
+        && isBoundedString(data.approvalNote, 0, 1000)
+        && isBoundedString(data.approvalAt, 0, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBriefVersion(data) {
+      return data.keys().hasAll([
+          'id', 'briefId', 'ownerId', 'label', 'readinessScore',
+          'title', 'clientName', 'projectType', 'status', 'executiveSummary',
+          'goals', 'targetAudience', 'budgetRange', 'deadline', 'deliverables',
+          'outOfScope', 'milestones', 'risks', 'gapQuestions', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'briefId', 'ownerId', 'label', 'readinessScore',
+          'title', 'clientName', 'projectType', 'status', 'executiveSummary',
+          'goals', 'targetAudience', 'budgetRange', 'deadline', 'deliverables',
+          'outOfScope', 'milestones', 'risks', 'gapQuestions', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.briefId)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isBoundedString(data.label, 1, 100)
+        && isValidScore(data.readinessScore)
+        && isBoundedString(data.title, 1, 160)
+        && isBoundedString(data.clientName, 0, 120)
+        && isBoundedString(data.projectType, 0, 80)
+        && isValidStatus(data.status)
+        && isBoundedString(data.executiveSummary, 0, 3000)
+        && isBoundedStringList(data.goals, 20)
+        && isBoundedString(data.targetAudience, 0, 1000)
+        && isBoundedString(data.budgetRange, 0, 120)
+        && isBoundedString(data.deadline, 0, 120)
+        && isBoundedMapList(data.deliverables, 30)
+        && isBoundedStringList(data.outOfScope, 25)
+        && isBoundedMapList(data.milestones, 20)
+        && isBoundedMapList(data.risks, 25)
+        && isBoundedMapList(data.gapQuestions, 30)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSharedBrief(data) {
+      return data.keys().hasAll([
+          'shareId', 'briefId', 'ownerId', 'title', 'clientName', 'projectType',
+          'status', 'executiveSummary', 'goals', 'targetAudience', 'budgetRange',
+          'deadline', 'deliverables', 'outOfScope', 'milestones', 'openQuestions',
+          'hasApproval', 'approvalName', 'approvalNote', 'approvalAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'shareId', 'briefId', 'ownerId', 'title', 'clientName', 'projectType',
+          'status', 'executiveSummary', 'goals', 'targetAudience', 'budgetRange',
+          'deadline', 'deliverables', 'outOfScope', 'milestones', 'openQuestions',
+          'hasApproval', 'approvalName', 'approvalNote', 'approvalAt',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.shareId)
+        && isValidId(data.briefId)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isBoundedString(data.title, 1, 160)
+        && isBoundedString(data.clientName, 0, 120)
+        && isBoundedString(data.projectType, 0, 80)
+        && data.status in ['shared', 'approved']
+        && isBoundedString(data.executiveSummary, 0, 3000)
+        && isBoundedStringList(data.goals, 20)
+        && isBoundedString(data.targetAudience, 0, 1000)
+        && isBoundedString(data.budgetRange, 0, 120)
+        && isBoundedString(data.deadline, 0, 120)
+        && isBoundedMapList(data.deliverables, 30)
+        && isBoundedStringList(data.outOfScope, 25)
+        && isBoundedMapList(data.milestones, 20)
+        && isBoundedMapList(data.openQuestions, 30)
+        && data.hasApproval is bool
+        && isBoundedString(data.approvalName, 0, 120)
+        && isBoundedString(data.approvalNote, 0, 1000)
+        && isBoundedString(data.approvalAt, 0, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientResponse(data) {
+      return data.keys().hasAll([
+          'id', 'shareId', 'type', 'authorName', 'note', 'applied', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'shareId', 'type', 'authorName', 'note', 'applied', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.shareId)
+        && data.type in ['approve', 'request_revision']
+        && isBoundedString(data.authorName, 1, 120)
+        && isBoundedString(data.note, 0, 1000)
+        && data.applied is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isBriefOwner(briefId) {
+      return isVerified()
+        && exists(/databases/$(database)/documents/briefs/$(briefId))
+        && get(/databases/$(database)/documents/briefs/$(briefId)).data.ownerId == request.auth.uid;
+    }
+
+    function isSharedBriefOwner(shareId) {
+      return isVerified()
+        && exists(/databases/$(database)/documents/sharedBriefs/$(shareId))
+        && get(/databases/$(database)/documents/sharedBriefs/$(shareId)).data.ownerId == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------
+    // Users (Owner-Only PII Isolation)
+    // ---------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidUserProfile(incoming())
+        && isValidId(userId)
+        && isOwner(userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['seededSamples', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['auditCheckedIds', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Private Briefs
+    // ---------------------------------------------------------
+    match /briefs/{briefId} {
+      allow get: if isValidId(briefId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerified()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isValidId(briefId)
+        && isVerified()
+        && isValidBriefDocument(incoming())
+        && incoming().id == briefId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidBriefDocument(incoming())
+        && isValidId(briefId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Edit brief content & dynamic score
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'clientName', 'projectType', 'status', 'readinessScore',
+            'strictness', 'executiveSummary', 'goals', 'targetAudience',
+            'budgetRange', 'deadline', 'deliverables', 'outOfScope',
+            'milestones', 'risks', 'gapQuestions', 'updatedAt'
+          ])
+          // Action: Publish / update client share link
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'shareId', 'status', 'updatedAt'
+          ])
+          // Action: Apply client approval or revision response
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'hasApproval', 'approvalName', 'approvalNote',
+            'approvalAt', 'gapQuestions', 'readinessScore', 'updatedAt'
+          ])
+          // Action: Restore from snapshot
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'clientName', 'projectType', 'status', 'readinessScore',
+            'executiveSummary', 'goals', 'targetAudience', 'budgetRange',
+            'deadline', 'deliverables', 'outOfScope', 'milestones',
+            'risks', 'gapQuestions', 'hasApproval', 'approvalName',
+            'approvalNote', 'approvalAt', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(briefId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid;
+
+      // Version History Snapshots Subcollection
+      match /versions/{versionId} {
+        allow get: if isValidId(briefId)
+          && isValidId(versionId)
+          && isBriefOwner(briefId);
+
+        allow list: if isValidId(briefId)
+          && isBriefOwner(briefId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(briefId)
+          && isValidId(versionId)
+          && isVerified()
+          && isValidBriefVersion(incoming())
+          && incoming().id == versionId
+          && incoming().briefId == briefId
+          && incoming().createdAt == request.time
+          && isBriefOwner(briefId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(briefId)
+          && isValidId(versionId)
+          && isBriefOwner(briefId);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Sanitized Public Share Snapshots
+    // ---------------------------------------------------------
+    match /sharedBriefs/{shareId} {
+      // Single-document read allowed via unguessable shareId (contains zero PII, rawInput, or internal risks)
+      allow get: if isValidId(shareId);
+
+      // Listing restricted strictly to owning user
+      allow list: if isVerified()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isValidId(shareId)
+        && isVerified()
+        && isValidSharedBrief(incoming())
+        && incoming().shareId == shareId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isBriefOwner(incoming().briefId);
+
+      allow update: if isValidSharedBrief(incoming())
+        && isValidId(shareId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid
+        && incoming().shareId == existing().shareId
+        && incoming().briefId == existing().briefId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync updated brief content to client snapshot
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'clientName', 'projectType', 'status', 'executiveSummary',
+            'goals', 'targetAudience', 'budgetRange', 'deadline', 'deliverables',
+            'outOfScope', 'milestones', 'openQuestions', 'updatedAt'
+          ])
+          // Action: Record client approval on snapshot
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'hasApproval', 'approvalName', 'approvalNote',
+            'approvalAt', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(shareId)
+        && isVerified()
+        && existing().ownerId == request.auth.uid;
+
+      // External Client Responses (Approve / Request Revision)
+      match /responses/{responseId} {
+        allow get: if isValidId(shareId)
+          && isValidId(responseId)
+          && isSharedBriefOwner(shareId);
+
+        allow list: if isValidId(shareId)
+          && isSharedBriefOwner(shareId);
+
+        // Anyone with the valid share link may submit one bounded response
+        allow create: if isValidId(shareId)
+          && isValidId(responseId)
+          && isValidClientResponse(incoming())
+          && incoming().id == responseId
+          && incoming().shareId == shareId
+          && incoming().applied == false
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/sharedBriefs/$(shareId));
+
+        // Owner marks response applied after reconciling into private brief
+        allow update: if isValidClientResponse(incoming())
+          && isValidId(shareId)
+          && isValidId(responseId)
+          && isSharedBriefOwner(shareId)
+          && incoming().id == existing().id
+          && incoming().shareId == existing().shareId
+          && incoming().type == existing().type
+          && incoming().authorName == existing().authorName
+          && incoming().note == existing().note
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['applied']);
+
+        allow delete: if isValidId(shareId)
+          && isValidId(responseId)
+          && isSharedBriefOwner(shareId);
+      }
+    }
+  }
+}

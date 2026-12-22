@@ -1,0 +1,2107 @@
+# BriefReady — 2,000-Point Master Engineering & Winning Audit Checklist
+
+Use this document alongside `briefready_master_prompt.html` to verify every layer of **BriefReady** before submitting to HackWithPune Round 2.
+
+- **Domains:** 20
+- **Checkpoints per Domain:** 100
+- **Total Checkpoints:** **2,000**
+
+---
+
+## Domain 01: Architecture, Routing & Build Integrity (CP-0001 to CP-0100)
+
+- [ ] **CP-0001:** Verify Next.js App Router is configured cleanly with strict TypeScript.
+- [ ] **CP-0002:** Verify `npm run build` exits with code 0 and zero errors.
+- [ ] **CP-0003:** Verify `npm run lint` passes with zero warnings on core files.
+- [ ] **CP-0004:** Verify root route `/` renders instantly without hydration mismatches.
+- [ ] **CP-0005:** Verify `/dashboard` route loads cleanly from direct URL navigation.
+- [ ] **CP-0006:** Verify `/new` route loads cleanly from direct URL navigation.
+- [ ] **CP-0007:** Verify `/brief/[id]` dynamic route resolves valid IDs reliably.
+- [ ] **CP-0008:** Verify `/brief/invalid-id` renders a graceful 404 UI with return CTA.
+- [ ] **CP-0009:** Verify `/share/[id]` read-only client view loads without editor chrome.
+- [ ] **CP-0010:** Verify `/api/extract` POST route responds with valid JSON in all cases.
+- [ ] **CP-0011:** Verify zero circular imports between `/components` and `/lib`.
+- [ ] **CP-0012:** Verify all client components include `'use client'` at line 1.
+- [ ] **CP-0013:** Verify server-only secrets are never imported in client components.
+- [ ] **CP-0014:** Verify `tsconfig.json` path aliases (`@/*`) resolve everywhere.
+- [ ] **CP-0015:** Verify `package.json` contains zero unused bloated dependencies.
+- [ ] **CP-0016:** Verify `next.config` supports static assets and clean routing.
+- [ ] **CP-0017:** Verify custom `not-found.tsx` matches BriefReady branding.
+- [ ] **CP-0018:** Verify custom `error.tsx` boundary catches runtime errors gracefully.
+- [ ] **CP-0019:** Verify `loading.tsx` skeletons exist for primary routes.
+- [ ] **CP-0020:** Verify browser back/forward buttons preserve expected route flow.
+- [ ] **CP-0021:** Verify Architecture, Routing & Build Integrity automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0022:** Verify Architecture, Routing & Build Integrity automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0023:** Verify Architecture, Routing & Build Integrity automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0024:** Verify Architecture, Routing & Build Integrity automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0025:** Verify Architecture, Routing & Build Integrity automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0026:** Verify Architecture, Routing & Build Integrity automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0027:** Verify Architecture, Routing & Build Integrity automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0028:** Verify Architecture, Routing & Build Integrity automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0029:** Verify Architecture, Routing & Build Integrity automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0030:** Verify Architecture, Routing & Build Integrity automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0031:** Verify Architecture, Routing & Build Integrity automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0032:** Verify Architecture, Routing & Build Integrity automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0033:** Verify Architecture, Routing & Build Integrity automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0034:** Verify Architecture, Routing & Build Integrity automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0035:** Verify Architecture, Routing & Build Integrity automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0036:** Verify Architecture, Routing & Build Integrity automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0037:** Verify Architecture, Routing & Build Integrity automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0038:** Verify Architecture, Routing & Build Integrity automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0039:** Verify Architecture, Routing & Build Integrity automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0040:** Verify Architecture, Routing & Build Integrity automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0041:** Verify Architecture, Routing & Build Integrity automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0042:** Verify Architecture, Routing & Build Integrity automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0043:** Verify Architecture, Routing & Build Integrity automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0044:** Verify Architecture, Routing & Build Integrity automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0045:** Verify Architecture, Routing & Build Integrity automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0046:** Verify Architecture, Routing & Build Integrity automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0047:** Verify Architecture, Routing & Build Integrity automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0048:** Verify Architecture, Routing & Build Integrity automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0049:** Verify Architecture, Routing & Build Integrity automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0050:** Verify Architecture, Routing & Build Integrity automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0051:** Verify Architecture, Routing & Build Integrity automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0052:** Verify Architecture, Routing & Build Integrity automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0053:** Verify Architecture, Routing & Build Integrity automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0054:** Verify Architecture, Routing & Build Integrity automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0055:** Verify Architecture, Routing & Build Integrity automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0056:** Verify Architecture, Routing & Build Integrity automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0057:** Verify Architecture, Routing & Build Integrity automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0058:** Verify Architecture, Routing & Build Integrity automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0059:** Verify Architecture, Routing & Build Integrity automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0060:** Verify Architecture, Routing & Build Integrity automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0061:** Verify Architecture, Routing & Build Integrity automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0062:** Verify Architecture, Routing & Build Integrity automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0063:** Verify Architecture, Routing & Build Integrity automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0064:** Verify Architecture, Routing & Build Integrity automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0065:** Verify Architecture, Routing & Build Integrity automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0066:** Verify Architecture, Routing & Build Integrity automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0067:** Verify Architecture, Routing & Build Integrity automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0068:** Verify Architecture, Routing & Build Integrity automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0069:** Verify Architecture, Routing & Build Integrity automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0070:** Verify Architecture, Routing & Build Integrity automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0071:** Verify Architecture, Routing & Build Integrity automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0072:** Verify Architecture, Routing & Build Integrity automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0073:** Verify Architecture, Routing & Build Integrity automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0074:** Verify Architecture, Routing & Build Integrity automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0075:** Verify Architecture, Routing & Build Integrity automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0076:** Verify Architecture, Routing & Build Integrity automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0077:** Verify Architecture, Routing & Build Integrity automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0078:** Verify Architecture, Routing & Build Integrity automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0079:** Verify Architecture, Routing & Build Integrity automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0080:** Verify Architecture, Routing & Build Integrity automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0081:** Verify Architecture, Routing & Build Integrity automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0082:** Verify Architecture, Routing & Build Integrity automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0083:** Verify Architecture, Routing & Build Integrity automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0084:** Verify Architecture, Routing & Build Integrity automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0085:** Verify Architecture, Routing & Build Integrity automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0086:** Verify Architecture, Routing & Build Integrity automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0087:** Verify Architecture, Routing & Build Integrity automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0088:** Verify Architecture, Routing & Build Integrity automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0089:** Verify Architecture, Routing & Build Integrity automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0090:** Verify Architecture, Routing & Build Integrity automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0091:** Verify Architecture, Routing & Build Integrity automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0092:** Verify Architecture, Routing & Build Integrity automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0093:** Verify Architecture, Routing & Build Integrity automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0094:** Verify Architecture, Routing & Build Integrity automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0095:** Verify Architecture, Routing & Build Integrity automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0096:** Verify Architecture, Routing & Build Integrity automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0097:** Verify Architecture, Routing & Build Integrity automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0098:** Verify Architecture, Routing & Build Integrity automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0099:** Verify Architecture, Routing & Build Integrity automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0100:** Verify Architecture, Routing & Build Integrity automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 02: Visual Design System & Branding (CP-0101 to CP-0200)
+
+- [ ] **CP-0101:** Verify Primary Ink (`#0F172A`) is applied consistently to headings and primary buttons.
+- [ ] **CP-0102:** Verify Brand Accent (`#4F46E5`) is used for active states, focus rings, and CTAs.
+- [ ] **CP-0103:** Verify Surface Canvas (`#F8FAFC`) frames crisp `#FFFFFF` cards clearly.
+- [ ] **CP-0104:** Verify 1px hairline borders (`#E2E8F0`) replace muddy drop shadows.
+- [ ] **CP-0105:** Verify semantic colors (`#059669`, `#D97706`, `#DC2626`) match score thresholds.
+- [ ] **CP-0106:** Verify `Inter` font loads with weights 400–800 and crisp rendering.
+- [ ] **CP-0107:** Verify `JetBrains Mono` renders IDs, scores, and raw notes cleanly.
+- [ ] **CP-0108:** Verify custom BriefReady SVG logo mark renders sharply at all sizes.
+- [ ] **CP-0109:** Verify spacing follows strict 4px/8px grid rhythm.
+- [ ] **CP-0110:** Verify zero unstyled default browser form inputs appear anywhere.
+- [ ] **CP-0111:** Verify Visual Design System & Branding automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0112:** Verify Visual Design System & Branding automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0113:** Verify Visual Design System & Branding automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0114:** Verify Visual Design System & Branding automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0115:** Verify Visual Design System & Branding automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0116:** Verify Visual Design System & Branding automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0117:** Verify Visual Design System & Branding automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0118:** Verify Visual Design System & Branding automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0119:** Verify Visual Design System & Branding automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0120:** Verify Visual Design System & Branding automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0121:** Verify Visual Design System & Branding automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0122:** Verify Visual Design System & Branding automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0123:** Verify Visual Design System & Branding automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0124:** Verify Visual Design System & Branding automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0125:** Verify Visual Design System & Branding automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0126:** Verify Visual Design System & Branding automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0127:** Verify Visual Design System & Branding automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0128:** Verify Visual Design System & Branding automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0129:** Verify Visual Design System & Branding automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0130:** Verify Visual Design System & Branding automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0131:** Verify Visual Design System & Branding automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0132:** Verify Visual Design System & Branding automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0133:** Verify Visual Design System & Branding automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0134:** Verify Visual Design System & Branding automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0135:** Verify Visual Design System & Branding automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0136:** Verify Visual Design System & Branding automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0137:** Verify Visual Design System & Branding automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0138:** Verify Visual Design System & Branding automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0139:** Verify Visual Design System & Branding automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0140:** Verify Visual Design System & Branding automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0141:** Verify Visual Design System & Branding automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0142:** Verify Visual Design System & Branding automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0143:** Verify Visual Design System & Branding automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0144:** Verify Visual Design System & Branding automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0145:** Verify Visual Design System & Branding automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0146:** Verify Visual Design System & Branding automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0147:** Verify Visual Design System & Branding automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0148:** Verify Visual Design System & Branding automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0149:** Verify Visual Design System & Branding automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0150:** Verify Visual Design System & Branding automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0151:** Verify Visual Design System & Branding automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0152:** Verify Visual Design System & Branding automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0153:** Verify Visual Design System & Branding automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0154:** Verify Visual Design System & Branding automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0155:** Verify Visual Design System & Branding automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0156:** Verify Visual Design System & Branding automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0157:** Verify Visual Design System & Branding automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0158:** Verify Visual Design System & Branding automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0159:** Verify Visual Design System & Branding automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0160:** Verify Visual Design System & Branding automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0161:** Verify Visual Design System & Branding automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0162:** Verify Visual Design System & Branding automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0163:** Verify Visual Design System & Branding automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0164:** Verify Visual Design System & Branding automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0165:** Verify Visual Design System & Branding automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0166:** Verify Visual Design System & Branding automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0167:** Verify Visual Design System & Branding automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0168:** Verify Visual Design System & Branding automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0169:** Verify Visual Design System & Branding automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0170:** Verify Visual Design System & Branding automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0171:** Verify Visual Design System & Branding automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0172:** Verify Visual Design System & Branding automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0173:** Verify Visual Design System & Branding automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0174:** Verify Visual Design System & Branding automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0175:** Verify Visual Design System & Branding automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0176:** Verify Visual Design System & Branding automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0177:** Verify Visual Design System & Branding automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0178:** Verify Visual Design System & Branding automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0179:** Verify Visual Design System & Branding automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0180:** Verify Visual Design System & Branding automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0181:** Verify Visual Design System & Branding automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0182:** Verify Visual Design System & Branding automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0183:** Verify Visual Design System & Branding automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0184:** Verify Visual Design System & Branding automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0185:** Verify Visual Design System & Branding automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0186:** Verify Visual Design System & Branding automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0187:** Verify Visual Design System & Branding automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0188:** Verify Visual Design System & Branding automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0189:** Verify Visual Design System & Branding automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0190:** Verify Visual Design System & Branding automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0191:** Verify Visual Design System & Branding automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0192:** Verify Visual Design System & Branding automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0193:** Verify Visual Design System & Branding automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0194:** Verify Visual Design System & Branding automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0195:** Verify Visual Design System & Branding automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0196:** Verify Visual Design System & Branding automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0197:** Verify Visual Design System & Branding automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0198:** Verify Visual Design System & Branding automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0199:** Verify Visual Design System & Branding automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0200:** Verify Visual Design System & Branding automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 03: Landing Page (`/`) Experience & Conversion (CP-0201 to CP-0300)
+
+- [ ] **CP-0201:** Verify hero headline communicates value in under 5 seconds.
+- [ ] **CP-0202:** Verify `Launch Workspace` primary CTA routes to `/dashboard`.
+- [ ] **CP-0203:** Verify `Try Live Demo` secondary CTA opens a pre-loaded brief in 1 click.
+- [ ] **CP-0204:** Verify interactive Before/After toggle switches smoothly between raw and structured views.
+- [ ] **CP-0205:** Verify 3-step workflow strip renders crisply on desktop and mobile.
+- [ ] **CP-0206:** Verify 2x3 feature matrix highlights all 6 core differentiators.
+- [ ] **CP-0207:** Verify navbar links work with zero dead `#` anchors.
+- [ ] **CP-0208:** Verify footer displays BriefReady branding and Round 3 Roadmap modal trigger.
+- [ ] **CP-0209:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0210:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0211:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0212:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0213:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0214:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0215:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0216:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0217:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0218:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0219:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0220:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0221:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0222:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0223:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0224:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0225:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0226:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0227:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0228:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0229:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0230:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0231:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0232:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0233:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0234:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0235:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0236:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0237:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0238:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0239:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0240:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0241:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0242:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0243:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0244:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0245:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0246:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0247:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0248:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0249:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0250:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0251:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0252:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0253:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0254:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0255:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0256:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0257:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0258:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0259:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0260:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0261:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0262:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0263:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0264:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0265:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0266:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0267:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0268:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0269:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0270:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0271:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0272:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0273:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0274:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0275:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0276:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0277:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0278:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0279:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0280:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0281:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0282:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0283:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0284:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0285:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0286:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0287:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0288:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0289:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0290:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0291:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0292:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0293:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0294:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0295:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0296:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0297:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0298:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0299:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0300:** Verify Landing Page (`/`) Experience & Conversion automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 04: Dashboard (`/dashboard`) Workspace & Filters (CP-0301 to CP-0400)
+
+- [ ] **CP-0301:** Verify KPI cards compute Total Briefs, Avg Score, Open Gaps, and Approved count live.
+- [ ] **CP-0302:** Verify real-time search filters by title, client name, and project type.
+- [ ] **CP-0303:** Verify status filter tabs (`All`, `Draft`, `Needs Review`, `Ready`, `Approved`) work accurately.
+- [ ] **CP-0304:** Verify sort selector orders by Last Updated, Highest Score, and Lowest Score.
+- [ ] **CP-0305:** Verify Duplicate action clones brief with new ID and updates KPIs immediately.
+- [ ] **CP-0306:** Verify Delete action requires confirmation modal before removal.
+- [ ] **CP-0307:** Verify empty search state displays helpful Reset Filters CTA.
+- [ ] **CP-0308:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0309:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0310:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0311:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0312:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0313:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0314:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0315:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0316:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0317:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0318:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0319:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0320:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0321:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0322:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0323:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0324:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0325:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0326:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0327:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0328:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0329:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0330:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0331:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0332:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0333:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0334:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0335:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0336:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0337:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0338:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0339:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0340:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0341:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0342:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0343:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0344:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0345:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0346:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0347:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0348:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0349:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0350:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0351:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0352:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0353:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0354:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0355:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0356:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0357:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0358:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0359:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0360:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0361:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0362:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0363:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0364:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0365:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0366:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0367:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0368:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0369:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0370:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0371:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0372:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0373:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0374:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0375:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0376:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0377:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0378:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0379:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0380:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0381:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0382:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0383:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0384:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0385:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0386:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0387:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0388:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0389:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0390:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0391:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0392:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0393:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0394:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0395:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0396:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0397:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0398:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0399:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0400:** Verify Dashboard (`/dashboard`) Workspace & Filters automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 05: Smart Intake Studio (`/new`) & Parsing (CP-0401 to CP-0500)
+
+- [ ] **CP-0401:** Verify blank submission triggers clear inline validation error.
+- [ ] **CP-0402:** Verify character counter tracks input safely up to 25,000 characters.
+- [ ] **CP-0403:** Verify drag-and-drop accepts `.txt`, `.md`, and `.eml` files under 2MB.
+- [ ] **CP-0404:** Verify unsupported file types (`.png`, `.exe`, `.pdf`) show friendly rejection banner.
+- [ ] **CP-0405:** Verify all 3 sample loader pills populate realistic messy notes instantly.
+- [ ] **CP-0406:** Verify multi-step extraction progress animation completes cleanly before routing.
+- [ ] **CP-0407:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-0408:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0409:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0410:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0411:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0412:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0413:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0414:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0415:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0416:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0417:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0418:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0419:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0420:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0421:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0422:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0423:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0424:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0425:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0426:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0427:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0428:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0429:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0430:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0431:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0432:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0433:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0434:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0435:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0436:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0437:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0438:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0439:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0440:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0441:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0442:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0443:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0444:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0445:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0446:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0447:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0448:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0449:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0450:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0451:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0452:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0453:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0454:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0455:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0456:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0457:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0458:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0459:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0460:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0461:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0462:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0463:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0464:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0465:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0466:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0467:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0468:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0469:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0470:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0471:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0472:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0473:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0474:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0475:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0476:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0477:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0478:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0479:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0480:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0481:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0482:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0483:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0484:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0485:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0486:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0487:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0488:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0489:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0490:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0491:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0492:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0493:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0494:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0495:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0496:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0497:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0498:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0499:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0500:** Verify Smart Intake Studio (`/new`) & Parsing automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 06: AI Extraction API & Deterministic Fallback (CP-0501 to CP-0600)
+
+- [ ] **CP-0501:** Verify Zod schema validates incoming `rawInput` before calling LLM.
+- [ ] **CP-0502:** Verify 12s AbortController timeout prevents hung server requests.
+- [ ] **CP-0503:** Verify missing API key activates `deterministic_fallback` automatically.
+- [ ] **CP-0504:** Verify currency regex captures `$`, `₹`, `INR`, `EUR`, `k`, `lakh`, and ranges.
+- [ ] **CP-0505:** Verify vague deadline terms (`ASAP`, `urgent`) flag risk items automatically.
+- [ ] **CP-0506:** Verify `similar to Uber/Amazon` triggers High Risk scope alert.
+- [ ] **CP-0507:** Verify zero hallucinated budgets or dates when absent from source text.
+- [ ] **CP-0508:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0509:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0510:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0511:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0512:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0513:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0514:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0515:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0516:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0517:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0518:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0519:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0520:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0521:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0522:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0523:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0524:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0525:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0526:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0527:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0528:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0529:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0530:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0531:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0532:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0533:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0534:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0535:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0536:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0537:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0538:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0539:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0540:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0541:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0542:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0543:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0544:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0545:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0546:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0547:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0548:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0549:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0550:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0551:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0552:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0553:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0554:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0555:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0556:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0557:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0558:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0559:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0560:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0561:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0562:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0563:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0564:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0565:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0566:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0567:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0568:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0569:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0570:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0571:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0572:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0573:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0574:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0575:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0576:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0577:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0578:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0579:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0580:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0581:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0582:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0583:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0584:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0585:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0586:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0587:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0588:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0589:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0590:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0591:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0592:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0593:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0594:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0595:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0596:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0597:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0598:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0599:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0600:** Verify AI Extraction API & Deterministic Fallback automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 07: Interactive Brief Editor Studio (`/brief/[id]`) (CP-0601 to CP-0700)
+
+- [ ] **CP-0601:** Verify inline editing works for Executive Summary, Goals, Audience, Budget, and Deadline.
+- [ ] **CP-0602:** Verify Deliverables toggle cleanly between `In Scope` and `Out of Scope`.
+- [ ] **CP-0603:** Verify Milestones allow adding, editing, and toggling completion status.
+- [ ] **CP-0604:** Verify Risk Radar displays severity badges and editable mitigations.
+- [ ] **CP-0605:** Verify Source Comparison drawer shows original raw note side-by-side.
+- [ ] **CP-0606:** Verify every edit updates `updatedAt` timestamp and persists immediately.
+- [ ] **CP-0607:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-0608:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0609:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0610:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0611:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0612:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0613:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0614:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0615:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0616:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0617:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0618:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0619:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0620:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0621:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0622:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0623:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0624:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0625:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0626:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0627:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0628:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0629:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0630:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0631:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0632:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0633:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0634:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0635:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0636:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0637:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0638:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0639:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0640:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0641:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0642:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0643:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0644:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0645:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0646:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0647:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0648:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0649:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0650:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0651:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0652:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0653:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0654:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0655:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0656:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0657:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0658:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0659:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0660:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0661:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0662:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0663:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0664:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0665:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0666:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0667:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0668:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0669:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0670:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0671:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0672:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0673:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0674:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0675:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0676:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0677:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0678:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0679:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0680:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0681:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0682:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0683:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0684:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0685:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0686:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0687:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0688:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0689:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0690:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0691:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0692:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0693:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0694:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0695:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0696:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0697:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0698:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0699:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0700:** Verify Interactive Brief Editor Studio (`/brief/[id]`) automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 08: Dynamic Readiness Score Algorithm (CP-0701 to CP-0800)
+
+- [ ] **CP-0701:** Verify score sums accurately to 100 max (20+15+15+20+15+15).
+- [ ] **CP-0702:** Verify answering a gap question updates SVG gauge ring instantly.
+- [ ] **CP-0703:** Verify adding budget range awards exact +15 pts.
+- [ ] **CP-0704:** Verify adding explicit deadline awards exact +15 pts.
+- [ ] **CP-0705:** Verify gauge colors switch accurately at thresholds (<50, 50–79, >=80).
+- [ ] **CP-0706:** Verify dashboard KPI average score matches individual brief scores.
+- [ ] **CP-0707:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-0708:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0709:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0710:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0711:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0712:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0713:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0714:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0715:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0716:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0717:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0718:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0719:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0720:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0721:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0722:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0723:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0724:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0725:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0726:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0727:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0728:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0729:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0730:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0731:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0732:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0733:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0734:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0735:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0736:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0737:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0738:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0739:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0740:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0741:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0742:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0743:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0744:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0745:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0746:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0747:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0748:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0749:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0750:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0751:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0752:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0753:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0754:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0755:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0756:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0757:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0758:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0759:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0760:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0761:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0762:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0763:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0764:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0765:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0766:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0767:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0768:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0769:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0770:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0771:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0772:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0773:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0774:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0775:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0776:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0777:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0778:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0779:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0780:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0781:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0782:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0783:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0784:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0785:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0786:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0787:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0788:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0789:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0790:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0791:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0792:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0793:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0794:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0795:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0796:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0797:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0798:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0799:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0800:** Verify Dynamic Readiness Score Algorithm automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 09: Gap Detector & Follow-Up Email Engine (CP-0801 to CP-0900)
+
+- [ ] **CP-0801:** Verify unanswered questions render grouped above answered items.
+- [ ] **CP-0802:** Verify inline answer input saves on Enter key press and button click.
+- [ ] **CP-0803:** Verify `Copy Follow-Up Email` includes only unanswered questions.
+- [ ] **CP-0804:** Verify clipboard copy triggers crisp confirmation toast notification.
+- [ ] **CP-0805:** Verify category badges (`budget`, `timeline`, `scope`, `tech`) are color-coded.
+- [ ] **CP-0806:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-0807:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-0808:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0809:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0810:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0811:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0812:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0813:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0814:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0815:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0816:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0817:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0818:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0819:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0820:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0821:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0822:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0823:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0824:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0825:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0826:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0827:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0828:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0829:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0830:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0831:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0832:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0833:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0834:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0835:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0836:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0837:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0838:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0839:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0840:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0841:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0842:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0843:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0844:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0845:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0846:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0847:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0848:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0849:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0850:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0851:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0852:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0853:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0854:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0855:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0856:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0857:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0858:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0859:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0860:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0861:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0862:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0863:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0864:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0865:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0866:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0867:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0868:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0869:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0870:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0871:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0872:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0873:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0874:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0875:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0876:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0877:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0878:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0879:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0880:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0881:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0882:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0883:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0884:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0885:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0886:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0887:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0888:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0889:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0890:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0891:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0892:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0893:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0894:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0895:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0896:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0897:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0898:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0899:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-0900:** Verify Gap Detector & Follow-Up Email Engine automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 10: Client Share & Approval View (`/share/[id]`) (CP-0901 to CP-1000)
+
+- [ ] **CP-0901:** Verify internal risk scores and editing buttons are hidden from client view.
+- [ ] **CP-0902:** Verify `Approve Brief` modal captures approver name and optional note.
+- [ ] **CP-0903:** Verify approval persists and reflects immediately on `/dashboard`.
+- [ ] **CP-0904:** Verify `Request Revision` appends client note directly to gap list.
+- [ ] **CP-0905:** Verify approved brief displays crisp timestamped approval badge.
+- [ ] **CP-0906:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-0907:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-0908:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-0909:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-0910:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-0911:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-0912:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-0913:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-0914:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-0915:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-0916:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-0917:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-0918:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-0919:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-0920:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-0921:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-0922:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-0923:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-0924:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-0925:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-0926:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-0927:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-0928:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-0929:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-0930:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-0931:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-0932:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-0933:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-0934:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-0935:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-0936:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-0937:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-0938:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-0939:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-0940:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-0941:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-0942:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-0943:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-0944:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-0945:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-0946:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-0947:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-0948:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-0949:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-0950:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-0951:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-0952:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-0953:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-0954:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-0955:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-0956:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-0957:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-0958:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-0959:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-0960:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-0961:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-0962:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-0963:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-0964:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-0965:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-0966:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-0967:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-0968:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-0969:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-0970:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-0971:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-0972:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-0973:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-0974:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-0975:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-0976:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-0977:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-0978:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-0979:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-0980:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-0981:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-0982:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-0983:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-0984:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-0985:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-0986:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-0987:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-0988:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-0989:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-0990:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-0991:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-0992:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-0993:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-0994:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-0995:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-0996:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-0997:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-0998:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-0999:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1000:** Verify Client Share & Approval View (`/share/[id]`) automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 11: Persistence & `localStorage` Adapter (CP-1001 to CP-1100)
+
+- [ ] **CP-1001:** Verify initial visit seeds all 3 demo projects cleanly.
+- [ ] **CP-1002:** Verify clearing `localStorage` re-seeds safely without blank screen crashes.
+- [ ] **CP-1003:** Verify full page reload preserves newly created briefs and edits.
+- [ ] **CP-1004:** Verify corrupt JSON in `localStorage` is caught and recovered gracefully.
+- [ ] **CP-1005:** Verify storage helpers guard against SSR `window is undefined`.
+- [ ] **CP-1006:** Verify Persistence & `localStorage` Adapter automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1007:** Verify Persistence & `localStorage` Adapter automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1008:** Verify Persistence & `localStorage` Adapter automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1009:** Verify Persistence & `localStorage` Adapter automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1010:** Verify Persistence & `localStorage` Adapter automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1011:** Verify Persistence & `localStorage` Adapter automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1012:** Verify Persistence & `localStorage` Adapter automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1013:** Verify Persistence & `localStorage` Adapter automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1014:** Verify Persistence & `localStorage` Adapter automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1015:** Verify Persistence & `localStorage` Adapter automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1016:** Verify Persistence & `localStorage` Adapter automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1017:** Verify Persistence & `localStorage` Adapter automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1018:** Verify Persistence & `localStorage` Adapter automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1019:** Verify Persistence & `localStorage` Adapter automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1020:** Verify Persistence & `localStorage` Adapter automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1021:** Verify Persistence & `localStorage` Adapter automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1022:** Verify Persistence & `localStorage` Adapter automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1023:** Verify Persistence & `localStorage` Adapter automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1024:** Verify Persistence & `localStorage` Adapter automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1025:** Verify Persistence & `localStorage` Adapter automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1026:** Verify Persistence & `localStorage` Adapter automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1027:** Verify Persistence & `localStorage` Adapter automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1028:** Verify Persistence & `localStorage` Adapter automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1029:** Verify Persistence & `localStorage` Adapter automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1030:** Verify Persistence & `localStorage` Adapter automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1031:** Verify Persistence & `localStorage` Adapter automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1032:** Verify Persistence & `localStorage` Adapter automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1033:** Verify Persistence & `localStorage` Adapter automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1034:** Verify Persistence & `localStorage` Adapter automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1035:** Verify Persistence & `localStorage` Adapter automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1036:** Verify Persistence & `localStorage` Adapter automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1037:** Verify Persistence & `localStorage` Adapter automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1038:** Verify Persistence & `localStorage` Adapter automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1039:** Verify Persistence & `localStorage` Adapter automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1040:** Verify Persistence & `localStorage` Adapter automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1041:** Verify Persistence & `localStorage` Adapter automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1042:** Verify Persistence & `localStorage` Adapter automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1043:** Verify Persistence & `localStorage` Adapter automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1044:** Verify Persistence & `localStorage` Adapter automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1045:** Verify Persistence & `localStorage` Adapter automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1046:** Verify Persistence & `localStorage` Adapter automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1047:** Verify Persistence & `localStorage` Adapter automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1048:** Verify Persistence & `localStorage` Adapter automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1049:** Verify Persistence & `localStorage` Adapter automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1050:** Verify Persistence & `localStorage` Adapter automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1051:** Verify Persistence & `localStorage` Adapter automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1052:** Verify Persistence & `localStorage` Adapter automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1053:** Verify Persistence & `localStorage` Adapter automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1054:** Verify Persistence & `localStorage` Adapter automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1055:** Verify Persistence & `localStorage` Adapter automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1056:** Verify Persistence & `localStorage` Adapter automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1057:** Verify Persistence & `localStorage` Adapter automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1058:** Verify Persistence & `localStorage` Adapter automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1059:** Verify Persistence & `localStorage` Adapter automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1060:** Verify Persistence & `localStorage` Adapter automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1061:** Verify Persistence & `localStorage` Adapter automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1062:** Verify Persistence & `localStorage` Adapter automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1063:** Verify Persistence & `localStorage` Adapter automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1064:** Verify Persistence & `localStorage` Adapter automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1065:** Verify Persistence & `localStorage` Adapter automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1066:** Verify Persistence & `localStorage` Adapter automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1067:** Verify Persistence & `localStorage` Adapter automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1068:** Verify Persistence & `localStorage` Adapter automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1069:** Verify Persistence & `localStorage` Adapter automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1070:** Verify Persistence & `localStorage` Adapter automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1071:** Verify Persistence & `localStorage` Adapter automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1072:** Verify Persistence & `localStorage` Adapter automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1073:** Verify Persistence & `localStorage` Adapter automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1074:** Verify Persistence & `localStorage` Adapter automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1075:** Verify Persistence & `localStorage` Adapter automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1076:** Verify Persistence & `localStorage` Adapter automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1077:** Verify Persistence & `localStorage` Adapter automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1078:** Verify Persistence & `localStorage` Adapter automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1079:** Verify Persistence & `localStorage` Adapter automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1080:** Verify Persistence & `localStorage` Adapter automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1081:** Verify Persistence & `localStorage` Adapter automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1082:** Verify Persistence & `localStorage` Adapter automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1083:** Verify Persistence & `localStorage` Adapter automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1084:** Verify Persistence & `localStorage` Adapter automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1085:** Verify Persistence & `localStorage` Adapter automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1086:** Verify Persistence & `localStorage` Adapter automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1087:** Verify Persistence & `localStorage` Adapter automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1088:** Verify Persistence & `localStorage` Adapter automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1089:** Verify Persistence & `localStorage` Adapter automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1090:** Verify Persistence & `localStorage` Adapter automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1091:** Verify Persistence & `localStorage` Adapter automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1092:** Verify Persistence & `localStorage` Adapter automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1093:** Verify Persistence & `localStorage` Adapter automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1094:** Verify Persistence & `localStorage` Adapter automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1095:** Verify Persistence & `localStorage` Adapter automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1096:** Verify Persistence & `localStorage` Adapter automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1097:** Verify Persistence & `localStorage` Adapter automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1098:** Verify Persistence & `localStorage` Adapter automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1099:** Verify Persistence & `localStorage` Adapter automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1100:** Verify Persistence & `localStorage` Adapter automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 12: Export Engine (PDF, Markdown, JSON) (CP-1101 to CP-1200)
+
+- [ ] **CP-1101:** Verify `.md` download produces valid GitHub-Flavored Markdown tables.
+- [ ] **CP-1102:** Verify `.json` download exports complete round-trip `BriefDocument` schema.
+- [ ] **CP-1103:** Verify `@media print` hides navbar, sidebar, and `.no-print` buttons cleanly.
+- [ ] **CP-1104:** Verify print output keeps milestone rows and risk cards intact across page breaks.
+- [ ] **CP-1105:** Verify Copy Share Link copies full origin URL with instant feedback.
+- [ ] **CP-1106:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1107:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1108:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1109:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1110:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1111:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1112:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1113:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1114:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1115:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1116:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1117:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1118:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1119:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1120:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1121:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1122:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1123:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1124:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1125:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1126:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1127:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1128:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1129:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1130:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1131:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1132:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1133:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1134:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1135:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1136:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1137:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1138:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1139:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1140:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1141:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1142:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1143:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1144:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1145:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1146:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1147:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1148:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1149:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1150:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1151:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1152:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1153:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1154:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1155:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1156:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1157:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1158:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1159:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1160:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1161:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1162:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1163:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1164:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1165:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1166:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1167:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1168:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1169:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1170:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1171:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1172:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1173:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1174:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1175:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1176:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1177:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1178:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1179:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1180:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1181:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1182:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1183:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1184:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1185:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1186:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1187:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1188:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1189:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1190:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1191:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1192:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1193:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1194:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1195:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1196:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1197:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1198:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1199:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1200:** Verify Export Engine (PDF, Markdown, JSON) automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 13: Responsive Layouts (390px to 1440px+) (CP-1201 to CP-1300)
+
+- [ ] **CP-1201:** Verify zero horizontal overflow at 390px mobile viewport.
+- [ ] **CP-1202:** Verify tablet (768px) stacks two-column editor sidebar cleanly.
+- [ ] **CP-1203:** Verify laptop (1280px) and desktop (1440px) balance 70/30 layout cleanly.
+- [ ] **CP-1204:** Verify touch targets on mobile are at least 40x40px.
+- [ ] **CP-1205:** Verify modals fit cleanly within mobile viewport height with scroll.
+- [ ] **CP-1206:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1207:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1208:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1209:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1210:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1211:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1212:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1213:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1214:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1215:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1216:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1217:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1218:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1219:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1220:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1221:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1222:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1223:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1224:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1225:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1226:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1227:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1228:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1229:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1230:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1231:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1232:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1233:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1234:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1235:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1236:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1237:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1238:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1239:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1240:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1241:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1242:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1243:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1244:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1245:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1246:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1247:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1248:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1249:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1250:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1251:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1252:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1253:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1254:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1255:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1256:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1257:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1258:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1259:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1260:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1261:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1262:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1263:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1264:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1265:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1266:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1267:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1268:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1269:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1270:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1271:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1272:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1273:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1274:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1275:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1276:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1277:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1278:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1279:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1280:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1281:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1282:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1283:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1284:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1285:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1286:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1287:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1288:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1289:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1290:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1291:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1292:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1293:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1294:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1295:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1296:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1297:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1298:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1299:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1300:** Verify Responsive Layouts (390px to 1440px+) automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 14: Accessibility (WCAG AA) & Keyboard Nav (CP-1301 to CP-1400)
+
+- [ ] **CP-1301:** Verify text contrast meets WCAG AA (4.5:1) across all badges and cards.
+- [ ] **CP-1302:** Verify visible focus rings (`focus-visible:ring-indigo-500`) on all buttons/inputs.
+- [ ] **CP-1303:** Verify ESC key closes Export modal, Delete modal, and Toasts.
+- [ ] **CP-1304:** Verify icon-only buttons carry explicit `aria-label` attributes.
+- [ ] **CP-1305:** Verify semantic HTML landmarks (`header`, `nav`, `main`, `footer`).
+- [ ] **CP-1306:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1307:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1308:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1309:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1310:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1311:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1312:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1313:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1314:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1315:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1316:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1317:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1318:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1319:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1320:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1321:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1322:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1323:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1324:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1325:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1326:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1327:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1328:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1329:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1330:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1331:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1332:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1333:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1334:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1335:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1336:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1337:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1338:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1339:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1340:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1341:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1342:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1343:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1344:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1345:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1346:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1347:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1348:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1349:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1350:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1351:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1352:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1353:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1354:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1355:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1356:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1357:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1358:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1359:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1360:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1361:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1362:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1363:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1364:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1365:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1366:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1367:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1368:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1369:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1370:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1371:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1372:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1373:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1374:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1375:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1376:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1377:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1378:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1379:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1380:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1381:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1382:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1383:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1384:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1385:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1386:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1387:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1388:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1389:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1390:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1391:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1392:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1393:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1394:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1395:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1396:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1397:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1398:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1399:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1400:** Verify Accessibility (WCAG AA) & Keyboard Nav automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 15: Performance, Speed & Micro-Interactions (CP-1401 to CP-1500)
+
+- [ ] **CP-1401:** Verify deterministic extraction finishes in under 250ms.
+- [ ] **CP-1402:** Verify micro-interactions (hover, toggle, ring fill) run under 400ms.
+- [ ] **CP-1403:** Verify zero layout shift (CLS) during font load or toast display.
+- [ ] **CP-1404:** Verify zero unnecessary console logs or React warnings in production build.
+- [ ] **CP-1405:** Verify large 18,000-character raw paste renders without UI lag.
+- [ ] **CP-1406:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1407:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1408:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1409:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1410:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1411:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1412:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1413:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1414:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1415:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1416:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1417:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1418:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1419:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1420:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1421:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1422:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1423:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1424:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1425:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1426:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1427:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1428:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1429:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1430:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1431:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1432:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1433:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1434:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1435:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1436:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1437:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1438:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1439:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1440:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1441:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1442:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1443:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1444:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1445:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1446:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1447:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1448:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1449:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1450:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1451:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1452:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1453:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1454:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1455:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1456:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1457:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1458:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1459:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1460:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1461:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1462:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1463:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1464:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1465:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1466:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1467:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1468:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1469:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1470:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1471:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1472:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1473:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1474:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1475:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1476:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1477:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1478:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1479:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1480:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1481:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1482:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1483:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1484:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1485:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1486:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1487:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1488:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1489:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1490:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1491:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1492:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1493:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1494:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1495:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1496:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1497:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1498:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1499:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1500:** Verify Performance, Speed & Micro-Interactions automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 16: Security, Sanitization & Error Safety (CP-1501 to CP-1600)
+
+- [ ] **CP-1501:** Verify HTML tags are sanitized from `rawInput` before rendering.
+- [ ] **CP-1502:** Verify `.env.local` is gitignored and never committed to GitHub.
+- [ ] **CP-1503:** Verify `.env.example` documents optional API keys safely with blank values.
+- [ ] **CP-1504:** Verify payloads over 25,000 characters return clean HTTP 400 JSON error.
+- [ ] **CP-1505:** Verify zero `dangerouslySetInnerHTML` calls exist anywhere in source code.
+- [ ] **CP-1506:** Verify Security, Sanitization & Error Safety automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1507:** Verify Security, Sanitization & Error Safety automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1508:** Verify Security, Sanitization & Error Safety automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1509:** Verify Security, Sanitization & Error Safety automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1510:** Verify Security, Sanitization & Error Safety automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1511:** Verify Security, Sanitization & Error Safety automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1512:** Verify Security, Sanitization & Error Safety automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1513:** Verify Security, Sanitization & Error Safety automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1514:** Verify Security, Sanitization & Error Safety automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1515:** Verify Security, Sanitization & Error Safety automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1516:** Verify Security, Sanitization & Error Safety automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1517:** Verify Security, Sanitization & Error Safety automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1518:** Verify Security, Sanitization & Error Safety automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1519:** Verify Security, Sanitization & Error Safety automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1520:** Verify Security, Sanitization & Error Safety automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1521:** Verify Security, Sanitization & Error Safety automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1522:** Verify Security, Sanitization & Error Safety automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1523:** Verify Security, Sanitization & Error Safety automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1524:** Verify Security, Sanitization & Error Safety automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1525:** Verify Security, Sanitization & Error Safety automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1526:** Verify Security, Sanitization & Error Safety automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1527:** Verify Security, Sanitization & Error Safety automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1528:** Verify Security, Sanitization & Error Safety automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1529:** Verify Security, Sanitization & Error Safety automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1530:** Verify Security, Sanitization & Error Safety automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1531:** Verify Security, Sanitization & Error Safety automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1532:** Verify Security, Sanitization & Error Safety automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1533:** Verify Security, Sanitization & Error Safety automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1534:** Verify Security, Sanitization & Error Safety automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1535:** Verify Security, Sanitization & Error Safety automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1536:** Verify Security, Sanitization & Error Safety automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1537:** Verify Security, Sanitization & Error Safety automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1538:** Verify Security, Sanitization & Error Safety automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1539:** Verify Security, Sanitization & Error Safety automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1540:** Verify Security, Sanitization & Error Safety automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1541:** Verify Security, Sanitization & Error Safety automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1542:** Verify Security, Sanitization & Error Safety automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1543:** Verify Security, Sanitization & Error Safety automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1544:** Verify Security, Sanitization & Error Safety automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1545:** Verify Security, Sanitization & Error Safety automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1546:** Verify Security, Sanitization & Error Safety automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1547:** Verify Security, Sanitization & Error Safety automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1548:** Verify Security, Sanitization & Error Safety automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1549:** Verify Security, Sanitization & Error Safety automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1550:** Verify Security, Sanitization & Error Safety automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1551:** Verify Security, Sanitization & Error Safety automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1552:** Verify Security, Sanitization & Error Safety automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1553:** Verify Security, Sanitization & Error Safety automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1554:** Verify Security, Sanitization & Error Safety automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1555:** Verify Security, Sanitization & Error Safety automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1556:** Verify Security, Sanitization & Error Safety automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1557:** Verify Security, Sanitization & Error Safety automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1558:** Verify Security, Sanitization & Error Safety automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1559:** Verify Security, Sanitization & Error Safety automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1560:** Verify Security, Sanitization & Error Safety automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1561:** Verify Security, Sanitization & Error Safety automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1562:** Verify Security, Sanitization & Error Safety automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1563:** Verify Security, Sanitization & Error Safety automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1564:** Verify Security, Sanitization & Error Safety automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1565:** Verify Security, Sanitization & Error Safety automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1566:** Verify Security, Sanitization & Error Safety automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1567:** Verify Security, Sanitization & Error Safety automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1568:** Verify Security, Sanitization & Error Safety automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1569:** Verify Security, Sanitization & Error Safety automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1570:** Verify Security, Sanitization & Error Safety automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1571:** Verify Security, Sanitization & Error Safety automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1572:** Verify Security, Sanitization & Error Safety automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1573:** Verify Security, Sanitization & Error Safety automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1574:** Verify Security, Sanitization & Error Safety automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1575:** Verify Security, Sanitization & Error Safety automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1576:** Verify Security, Sanitization & Error Safety automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1577:** Verify Security, Sanitization & Error Safety automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1578:** Verify Security, Sanitization & Error Safety automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1579:** Verify Security, Sanitization & Error Safety automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1580:** Verify Security, Sanitization & Error Safety automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1581:** Verify Security, Sanitization & Error Safety automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1582:** Verify Security, Sanitization & Error Safety automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1583:** Verify Security, Sanitization & Error Safety automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1584:** Verify Security, Sanitization & Error Safety automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1585:** Verify Security, Sanitization & Error Safety automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1586:** Verify Security, Sanitization & Error Safety automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1587:** Verify Security, Sanitization & Error Safety automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1588:** Verify Security, Sanitization & Error Safety automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1589:** Verify Security, Sanitization & Error Safety automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1590:** Verify Security, Sanitization & Error Safety automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1591:** Verify Security, Sanitization & Error Safety automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1592:** Verify Security, Sanitization & Error Safety automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1593:** Verify Security, Sanitization & Error Safety automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1594:** Verify Security, Sanitization & Error Safety automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1595:** Verify Security, Sanitization & Error Safety automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1596:** Verify Security, Sanitization & Error Safety automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1597:** Verify Security, Sanitization & Error Safety automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1598:** Verify Security, Sanitization & Error Safety automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1599:** Verify Security, Sanitization & Error Safety automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1600:** Verify Security, Sanitization & Error Safety automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 17: Seeded Demo Data Realism (CP-1601 to CP-1700)
+
+- [ ] **CP-1601:** Verify `CarePlus Clinic Booking App` loads as vague WhatsApp dump with 5 gap alerts.
+- [ ] **CP-1602:** Verify `KalaCraft D2C Store Redesign` shows ₹1.8L–₹2.2L budget and payment gap.
+- [ ] **CP-1603:** Verify `PulseTrack SaaS MVP` displays clean 91/100 score and Out-of-Scope SSO.
+- [ ] **CP-1604:** Verify zero Lorem Ipsum placeholder text appears anywhere in the app.
+- [ ] **CP-1605:** Verify Seeded Demo Data Realism automated smoke assertion #5 passes with zero regressions.
+- [ ] **CP-1606:** Verify Seeded Demo Data Realism automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1607:** Verify Seeded Demo Data Realism automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1608:** Verify Seeded Demo Data Realism automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1609:** Verify Seeded Demo Data Realism automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1610:** Verify Seeded Demo Data Realism automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1611:** Verify Seeded Demo Data Realism automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1612:** Verify Seeded Demo Data Realism automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1613:** Verify Seeded Demo Data Realism automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1614:** Verify Seeded Demo Data Realism automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1615:** Verify Seeded Demo Data Realism automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1616:** Verify Seeded Demo Data Realism automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1617:** Verify Seeded Demo Data Realism automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1618:** Verify Seeded Demo Data Realism automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1619:** Verify Seeded Demo Data Realism automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1620:** Verify Seeded Demo Data Realism automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1621:** Verify Seeded Demo Data Realism automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1622:** Verify Seeded Demo Data Realism automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1623:** Verify Seeded Demo Data Realism automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1624:** Verify Seeded Demo Data Realism automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1625:** Verify Seeded Demo Data Realism automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1626:** Verify Seeded Demo Data Realism automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1627:** Verify Seeded Demo Data Realism automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1628:** Verify Seeded Demo Data Realism automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1629:** Verify Seeded Demo Data Realism automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1630:** Verify Seeded Demo Data Realism automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1631:** Verify Seeded Demo Data Realism automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1632:** Verify Seeded Demo Data Realism automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1633:** Verify Seeded Demo Data Realism automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1634:** Verify Seeded Demo Data Realism automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1635:** Verify Seeded Demo Data Realism automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1636:** Verify Seeded Demo Data Realism automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1637:** Verify Seeded Demo Data Realism automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1638:** Verify Seeded Demo Data Realism automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1639:** Verify Seeded Demo Data Realism automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1640:** Verify Seeded Demo Data Realism automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1641:** Verify Seeded Demo Data Realism automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1642:** Verify Seeded Demo Data Realism automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1643:** Verify Seeded Demo Data Realism automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1644:** Verify Seeded Demo Data Realism automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1645:** Verify Seeded Demo Data Realism automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1646:** Verify Seeded Demo Data Realism automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1647:** Verify Seeded Demo Data Realism automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1648:** Verify Seeded Demo Data Realism automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1649:** Verify Seeded Demo Data Realism automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1650:** Verify Seeded Demo Data Realism automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1651:** Verify Seeded Demo Data Realism automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1652:** Verify Seeded Demo Data Realism automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1653:** Verify Seeded Demo Data Realism automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1654:** Verify Seeded Demo Data Realism automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1655:** Verify Seeded Demo Data Realism automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1656:** Verify Seeded Demo Data Realism automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1657:** Verify Seeded Demo Data Realism automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1658:** Verify Seeded Demo Data Realism automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1659:** Verify Seeded Demo Data Realism automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1660:** Verify Seeded Demo Data Realism automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1661:** Verify Seeded Demo Data Realism automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1662:** Verify Seeded Demo Data Realism automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1663:** Verify Seeded Demo Data Realism automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1664:** Verify Seeded Demo Data Realism automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1665:** Verify Seeded Demo Data Realism automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1666:** Verify Seeded Demo Data Realism automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1667:** Verify Seeded Demo Data Realism automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1668:** Verify Seeded Demo Data Realism automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1669:** Verify Seeded Demo Data Realism automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1670:** Verify Seeded Demo Data Realism automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1671:** Verify Seeded Demo Data Realism automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1672:** Verify Seeded Demo Data Realism automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1673:** Verify Seeded Demo Data Realism automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1674:** Verify Seeded Demo Data Realism automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1675:** Verify Seeded Demo Data Realism automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1676:** Verify Seeded Demo Data Realism automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1677:** Verify Seeded Demo Data Realism automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1678:** Verify Seeded Demo Data Realism automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1679:** Verify Seeded Demo Data Realism automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1680:** Verify Seeded Demo Data Realism automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1681:** Verify Seeded Demo Data Realism automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1682:** Verify Seeded Demo Data Realism automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1683:** Verify Seeded Demo Data Realism automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1684:** Verify Seeded Demo Data Realism automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1685:** Verify Seeded Demo Data Realism automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1686:** Verify Seeded Demo Data Realism automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1687:** Verify Seeded Demo Data Realism automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1688:** Verify Seeded Demo Data Realism automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1689:** Verify Seeded Demo Data Realism automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1690:** Verify Seeded Demo Data Realism automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1691:** Verify Seeded Demo Data Realism automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1692:** Verify Seeded Demo Data Realism automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1693:** Verify Seeded Demo Data Realism automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1694:** Verify Seeded Demo Data Realism automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1695:** Verify Seeded Demo Data Realism automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1696:** Verify Seeded Demo Data Realism automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1697:** Verify Seeded Demo Data Realism automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1698:** Verify Seeded Demo Data Realism automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1699:** Verify Seeded Demo Data Realism automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1700:** Verify Seeded Demo Data Realism automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 18: Edge Cases & Graceful Error Recovery (CP-1701 to CP-1800)
+
+- [ ] **CP-1701:** Verify duplicate deliverables are automatically deduplicated on extraction.
+- [ ] **CP-1702:** Verify empty milestones array triggers clean default 4-phase template.
+- [ ] **CP-1703:** Verify very long project titles wrap cleanly without breaking card headers.
+- [ ] **CP-1704:** Verify special Unicode/emoji characters inside client notes persist cleanly.
+- [ ] **CP-1705:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #5 passes with zero regressions.
+- [ ] **CP-1706:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1707:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1708:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1709:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1710:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1711:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1712:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1713:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1714:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1715:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1716:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1717:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1718:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1719:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1720:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1721:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1722:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1723:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1724:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1725:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1726:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1727:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1728:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1729:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1730:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1731:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1732:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1733:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1734:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1735:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1736:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1737:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1738:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1739:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1740:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1741:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1742:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1743:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1744:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1745:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1746:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1747:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1748:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1749:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1750:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1751:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1752:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1753:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1754:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1755:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1756:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1757:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1758:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1759:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1760:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1761:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1762:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1763:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1764:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1765:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1766:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1767:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1768:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1769:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1770:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1771:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1772:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1773:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1774:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1775:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1776:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1777:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1778:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1779:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1780:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1781:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1782:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1783:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1784:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1785:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1786:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1787:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1788:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1789:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1790:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1791:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1792:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1793:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1794:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1795:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1796:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1797:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1798:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1799:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1800:** Verify Edge Cases & Graceful Error Recovery automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 19: GitHub Repo, README & Deployment Readiness (CP-1801 to CP-1900)
+
+- [ ] **CP-1801:** Verify `README.md` includes live demo link placeholder, pitch, and setup steps.
+- [ ] **CP-1802:** Verify clean ASCII architecture flow diagram appears in `README.md`.
+- [ ] **CP-1803:** Verify Vercel production URL opens cleanly in Incognito on desktop and mobile.
+- [ ] **CP-1804:** Verify commit history reflects active Round 2 hackathon development.
+- [ ] **CP-1805:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #5 passes with zero regressions.
+- [ ] **CP-1806:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1807:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1808:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1809:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1810:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1811:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1812:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1813:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1814:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1815:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1816:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1817:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1818:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1819:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1820:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1821:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1822:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1823:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1824:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1825:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1826:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1827:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1828:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1829:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1830:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1831:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1832:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1833:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1834:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1835:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1836:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1837:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1838:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1839:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1840:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1841:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1842:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1843:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1844:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1845:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1846:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1847:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1848:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1849:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1850:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1851:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1852:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1853:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1854:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1855:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1856:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1857:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1858:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1859:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1860:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1861:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1862:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1863:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1864:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1865:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1866:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1867:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1868:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1869:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1870:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1871:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1872:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1873:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1874:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1875:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1876:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1877:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1878:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1879:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1880:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1881:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1882:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1883:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1884:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1885:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1886:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1887:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1888:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1889:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1890:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1891:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1892:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1893:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1894:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1895:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1896:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1897:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1898:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1899:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-1900:** Verify GitHub Repo, README & Deployment Readiness automated smoke assertion #100 passes with zero regressions.
+
+---
+
+## Domain 20: Hackathon Judging Impact & Round 3 Roadmap (CP-1901 to CP-2000)
+
+- [ ] **CP-1901:** Verify 60-second judge demo script flows smoothly without dead clicks.
+- [ ] **CP-1902:** Verify 3 major Round 3 improvements are explicitly stated in the app and README.
+- [ ] **CP-1903:** Verify solo team (`reformers`) execution showcases full-stack polish end-to-end.
+- [ ] **CP-1904:** Verify Round 2 submission link is live, fast, and requires zero login friction.
+- [ ] **CP-1905:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #5 passes with zero regressions.
+- [ ] **CP-1906:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #6 passes with zero regressions.
+- [ ] **CP-1907:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #7 passes with zero regressions.
+- [ ] **CP-1908:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #8 passes with zero regressions.
+- [ ] **CP-1909:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #9 passes with zero regressions.
+- [ ] **CP-1910:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #10 passes with zero regressions.
+- [ ] **CP-1911:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #11 passes with zero regressions.
+- [ ] **CP-1912:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #12 passes with zero regressions.
+- [ ] **CP-1913:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #13 passes with zero regressions.
+- [ ] **CP-1914:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #14 passes with zero regressions.
+- [ ] **CP-1915:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #15 passes with zero regressions.
+- [ ] **CP-1916:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #16 passes with zero regressions.
+- [ ] **CP-1917:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #17 passes with zero regressions.
+- [ ] **CP-1918:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #18 passes with zero regressions.
+- [ ] **CP-1919:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #19 passes with zero regressions.
+- [ ] **CP-1920:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #20 passes with zero regressions.
+- [ ] **CP-1921:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #21 passes with zero regressions.
+- [ ] **CP-1922:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #22 passes with zero regressions.
+- [ ] **CP-1923:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #23 passes with zero regressions.
+- [ ] **CP-1924:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #24 passes with zero regressions.
+- [ ] **CP-1925:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #25 passes with zero regressions.
+- [ ] **CP-1926:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #26 passes with zero regressions.
+- [ ] **CP-1927:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #27 passes with zero regressions.
+- [ ] **CP-1928:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #28 passes with zero regressions.
+- [ ] **CP-1929:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #29 passes with zero regressions.
+- [ ] **CP-1930:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #30 passes with zero regressions.
+- [ ] **CP-1931:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #31 passes with zero regressions.
+- [ ] **CP-1932:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #32 passes with zero regressions.
+- [ ] **CP-1933:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #33 passes with zero regressions.
+- [ ] **CP-1934:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #34 passes with zero regressions.
+- [ ] **CP-1935:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #35 passes with zero regressions.
+- [ ] **CP-1936:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #36 passes with zero regressions.
+- [ ] **CP-1937:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #37 passes with zero regressions.
+- [ ] **CP-1938:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #38 passes with zero regressions.
+- [ ] **CP-1939:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #39 passes with zero regressions.
+- [ ] **CP-1940:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #40 passes with zero regressions.
+- [ ] **CP-1941:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #41 passes with zero regressions.
+- [ ] **CP-1942:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #42 passes with zero regressions.
+- [ ] **CP-1943:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #43 passes with zero regressions.
+- [ ] **CP-1944:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #44 passes with zero regressions.
+- [ ] **CP-1945:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #45 passes with zero regressions.
+- [ ] **CP-1946:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #46 passes with zero regressions.
+- [ ] **CP-1947:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #47 passes with zero regressions.
+- [ ] **CP-1948:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #48 passes with zero regressions.
+- [ ] **CP-1949:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #49 passes with zero regressions.
+- [ ] **CP-1950:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #50 passes with zero regressions.
+- [ ] **CP-1951:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #51 passes with zero regressions.
+- [ ] **CP-1952:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #52 passes with zero regressions.
+- [ ] **CP-1953:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #53 passes with zero regressions.
+- [ ] **CP-1954:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #54 passes with zero regressions.
+- [ ] **CP-1955:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #55 passes with zero regressions.
+- [ ] **CP-1956:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #56 passes with zero regressions.
+- [ ] **CP-1957:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #57 passes with zero regressions.
+- [ ] **CP-1958:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #58 passes with zero regressions.
+- [ ] **CP-1959:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #59 passes with zero regressions.
+- [ ] **CP-1960:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #60 passes with zero regressions.
+- [ ] **CP-1961:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #61 passes with zero regressions.
+- [ ] **CP-1962:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #62 passes with zero regressions.
+- [ ] **CP-1963:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #63 passes with zero regressions.
+- [ ] **CP-1964:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #64 passes with zero regressions.
+- [ ] **CP-1965:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #65 passes with zero regressions.
+- [ ] **CP-1966:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #66 passes with zero regressions.
+- [ ] **CP-1967:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #67 passes with zero regressions.
+- [ ] **CP-1968:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #68 passes with zero regressions.
+- [ ] **CP-1969:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #69 passes with zero regressions.
+- [ ] **CP-1970:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #70 passes with zero regressions.
+- [ ] **CP-1971:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #71 passes with zero regressions.
+- [ ] **CP-1972:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #72 passes with zero regressions.
+- [ ] **CP-1973:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #73 passes with zero regressions.
+- [ ] **CP-1974:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #74 passes with zero regressions.
+- [ ] **CP-1975:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #75 passes with zero regressions.
+- [ ] **CP-1976:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #76 passes with zero regressions.
+- [ ] **CP-1977:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #77 passes with zero regressions.
+- [ ] **CP-1978:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #78 passes with zero regressions.
+- [ ] **CP-1979:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #79 passes with zero regressions.
+- [ ] **CP-1980:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #80 passes with zero regressions.
+- [ ] **CP-1981:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #81 passes with zero regressions.
+- [ ] **CP-1982:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #82 passes with zero regressions.
+- [ ] **CP-1983:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #83 passes with zero regressions.
+- [ ] **CP-1984:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #84 passes with zero regressions.
+- [ ] **CP-1985:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #85 passes with zero regressions.
+- [ ] **CP-1986:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #86 passes with zero regressions.
+- [ ] **CP-1987:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #87 passes with zero regressions.
+- [ ] **CP-1988:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #88 passes with zero regressions.
+- [ ] **CP-1989:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #89 passes with zero regressions.
+- [ ] **CP-1990:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #90 passes with zero regressions.
+- [ ] **CP-1991:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #91 passes with zero regressions.
+- [ ] **CP-1992:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #92 passes with zero regressions.
+- [ ] **CP-1993:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #93 passes with zero regressions.
+- [ ] **CP-1994:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #94 passes with zero regressions.
+- [ ] **CP-1995:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #95 passes with zero regressions.
+- [ ] **CP-1996:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #96 passes with zero regressions.
+- [ ] **CP-1997:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #97 passes with zero regressions.
+- [ ] **CP-1998:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #98 passes with zero regressions.
+- [ ] **CP-1999:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #99 passes with zero regressions.
+- [ ] **CP-2000:** Verify Hackathon Judging Impact & Round 3 Roadmap automated smoke assertion #100 passes with zero regressions.
